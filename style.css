@@ -1,0 +1,416 @@
+:root{
+  --navy:#071d35;
+  --navy-2:#0e2d50;
+  --cream:#fbf6ee;
+  --paper:#fffdf8;
+  --terracotta:#b95f42;
+  --terracotta-dark:#94442d;
+  --gold:#c89a45;
+  --ink:#1d1d1d;
+  --muted:#6d6259;
+  --shadow:0 18px 45px rgba(7,29,53,.18);
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Montserrat',system-ui,sans-serif;
+  line-height:1.6;
+}
+
+img{max-width:100%;display:block}
+
+.navbar{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 5vw;
+  background:rgba(7,29,53,.78);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo{
+  color:var(--gold);
+  text-decoration:none;
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  font-weight:700;
+  letter-spacing:.05em;
+}
+
+.logo span{color:#fff}
+
+.nav-links{
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-family:'Playfair Display',serif;
+  font-size:.88rem;
+  letter-spacing:.04em;
+  opacity:.95;
+}
+
+.nav-links a:hover{color:var(--gold)}
+
+.menu-toggle{
+  display:none;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:1.8rem;
+}
+
+.music-btn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:30;
+  width:48px;height:48px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  color:#fff;
+  background:var(--navy);
+  font-size:1.25rem;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+
+.music-btn.playing{background:var(--terracotta)}
+
+.hero{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.2),rgba(7,29,53,.72)),
+    url('img/hero-propuesta.png') center/cover no-repeat;
+  color:#fff;
+  text-align:center;
+  padding:110px 20px 70px;
+}
+
+.hero-overlay{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 25% 60%,rgba(201,154,69,.12),transparent 35%);
+}
+
+.hero-content{
+  position:relative;
+  width:min(760px,92vw);
+  margin-left:auto;
+  padding:40px 28px;
+}
+
+.eyebrow,.section-kicker{
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+}
+
+.hero h1{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(4rem,10vw,8.2rem);
+  line-height:.85;
+  margin:12px 0 10px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.divider{
+  width:150px;height:1px;
+  background:var(--gold);
+  margin:24px auto;
+  position:relative;
+}
+
+.divider:after{
+  content:'♥';
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  color:var(--gold);
+  background:transparent;
+}
+
+.date{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.35rem,3vw,2rem);
+  letter-spacing:.05em;
+}
+
+.verse{font-family:'Playfair Display',serif;font-size:1.05rem}
+.verse-ref{color:var(--gold);font-weight:700}
+
+.countdown-section{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  color:#fff;
+  text-align:center;
+  padding:34px 16px 40px;
+  border-top:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:clamp(12px,4vw,48px);
+  flex-wrap:wrap;
+}
+
+.countdown div{
+  min-width:100px;
+  border-right:1px solid rgba(255,255,255,.25);
+  padding:0 28px;
+}
+
+.countdown div:last-child{border-right:0}
+
+.countdown span{
+  display:block;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,3.6rem);
+}
+
+.countdown small{
+  display:block;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+main{
+  background:
+    linear-gradient(rgba(255,253,248,.92),rgba(255,253,248,.92)),
+    radial-gradient(circle at 10% 20%,rgba(185,95,66,.08),transparent 22%);
+}
+
+.event-section{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0;
+  max-width:1180px;
+  margin:0 auto;
+  padding:70px 5vw;
+}
+
+.event-card{
+  text-align:center;
+  padding:44px 28px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(200,154,69,.35);
+}
+
+.event-card:first-child{border-radius:24px 0 0 24px}
+.event-card:last-child{border-radius:0 24px 24px 0}
+
+.event-icon{font-size:2.1rem;color:var(--gold)}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:500;
+  margin:8px 0 14px;
+}
+
+.event-time{
+  color:var(--terracotta);
+  font-weight:700;
+  font-size:1.25rem;
+}
+
+.address{color:var(--muted);margin-bottom:24px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:170px;
+  padding:13px 22px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:600;
+  transition:.2s ease;
+}
+
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.navy{background:var(--navy)}
+.btn.terracotta{background:var(--terracotta)}
+
+.message-section{
+  max-width:1180px;
+  margin:0 auto;
+  padding:50px 5vw 70px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:42px;
+  align-items:center;
+}
+
+.dark{color:var(--gold);text-align:left}
+
+.message-text{
+  background:rgba(255,255,255,.72);
+  padding:38px;
+  border-radius:22px;
+  border:1px solid rgba(200,154,69,.28);
+}
+
+.message-text p{font-family:'Playfair Display',serif;font-size:1.03rem}
+
+.message-photo img{
+  height:620px;
+  width:100%;
+  object-fit:cover;
+  border-radius:34px;
+  border:4px solid var(--gold);
+  box-shadow:var(--shadow);
+}
+
+.gallery-section{
+  max-width:1180px;
+  margin:0 auto;
+  padding:35px 5vw 70px;
+  text-align:center;
+}
+
+.gallery-grid{
+  margin-top:28px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.gallery-grid img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:16px;
+  border:3px solid var(--gold);
+  box-shadow:0 10px 24px rgba(0,0,0,.12);
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.gallery-grid img:hover{transform:scale(1.03)}
+
+.details-rsvp{
+  max-width:1180px;
+  margin:0 auto;
+  padding:35px 5vw 65px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:22px;
+}
+
+.dress-code,.rsvp{
+  text-align:center;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(200,154,69,.35);
+  border-radius:22px;
+  padding:32px;
+}
+
+.formal{
+  font-family:'Great Vibes',cursive;
+  font-size:3.2rem;
+  color:var(--navy);
+  margin:10px 0;
+}
+
+.rsvp-buttons{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.final-verse{
+  background:var(--navy);
+  color:#fff;
+  text-align:center;
+  padding:34px 20px;
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;
+}
+
+.final-verse span{
+  display:block;
+  color:var(--gold);
+  margin-top:8px;
+  font-size:1rem;
+}
+
+footer{
+  text-align:center;
+  padding:22px;
+  background:#031322;
+  color:#fff;
+  font-size:.9rem;
+}
+
+@media (max-width:900px){
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;
+    top:68px;left:0;right:0;
+    display:none;
+    flex-direction:column;
+    background:rgba(7,29,53,.96);
+    padding:22px;
+  }
+  .nav-links.show{display:flex}
+  .hero{
+    min-height:92vh;
+    background-position:37% center;
+  }
+  .hero-content{
+    margin:0 auto;
+    padding:34px 18px;
+    background:rgba(7,29,53,.25);
+    border-radius:20px;
+  }
+  .event-section,.message-section,.details-rsvp{
+    grid-template-columns:1fr;
+  }
+  .event-card:first-child,.event-card:last-child{border-radius:22px}
+  .message-photo img{height:auto;max-height:680px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .countdown div{
+    border-right:0;
+    min-width:120px;
+    padding:0 12px;
+  }
+}
+
+@media (max-width:520px){
+  .navbar{padding:12px 18px}
+  .logo{font-size:1.6rem}
+  .hero{padding-top:96px}
+  .hero h1{font-size:4.3rem}
+  .date{font-size:1.2rem}
+  section{padding-left:16px!important;padding-right:16px!important}
+  .message-text{padding:24px}
+  .gallery-grid{gap:10px}
+  .btn{width:100%}
+  .rsvp-buttons{gap:10px}
+}
